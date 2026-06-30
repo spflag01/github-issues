@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <!-- DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+
+<!-- Header -->
+<div class="bg-gray-900 text-white p-6 shadow-lg">
+    <h1 class="text-3xl font-bold text-center">
+        GitHub Issues Tracker
+    </h1>
+</div>
+
+
+
+<div class="max-w-6xl mx-auto p-6">
+
+
+    <!-- Search -->
+    <div class="flex gap-3 mb-6">
+
+        <input 
+            id="search"
+            placeholder="Search issues"
+            class="flex-1 p-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+
+        <button 
+            onclick="searchIssue()"
+            class="bg-blue-500 text-white px-6 rounded-lg hover:bg-blue-600 transition">
+            Search
+        </button>
+
+    </div>
+
+
+
+    <!-- Filter buttons -->
+    <div class="flex gap-3 mb-8">
+
+
+        <button 
+        onclick="setActive(this); loadIssues()"
+        class="px-5 py-2 bg-gray-800 text-white rounded-lg hover:bg-black">
+        All
+        </button>
+
+
+        <button 
+        onclick="setActive(this); filterOpen()"
+        class="px-5 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
+        Open
+        </button>
+
+
+        <button 
+        onclick="setActive(this); filterClosed()"
+        class="px-5 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">
+        Closed
+        </button>
+
+
+    </div>
+
+
+
+
+    <!-- Loading -->
+    <div id="spinner" class="hidden text-center">
+
+        <div class="text-blue-500 text-xl">
+            Loading...
+        </div>
+
+    </div>
+
+
+
+    <!-- Issues Cards -->
+    <div 
+    id="issues-container"
+    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+
+    <!-- JS will insert cards here -->
+
+
+    </div>
+
+
+</div>
+
+
+
+
+<!-- Modal -->
+<dialog 
+id="modal"
+class="rounded-xl p-0 shadow-xl">
+
+
+<div 
+id="modal-content"
+class="p-6 w-96">
+
+</div>
+
+
+<button 
+onclick="document.getElementById('modal').close()"
+class="m-4 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+
+Close
+
+</button>
+
+
+</dialog>
+
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
